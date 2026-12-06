@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Insights and Publications</title>
+        <script src="index.js" defer></script>
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="shell header-shell">
+            <nav class="header-limit">
+                <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
+                    <span></span><span></span><span></span>
+                </button>
+                <a class="site-title" href="index.html">ADEJUMOBI AGUNLOYE</a>
+                <ul class="nav-list" id="site-navigation">
+                    <li><a href="index.html" class="nav-link">HOME</a></li>
+                    <li><a href="about.html" class="nav-link">MEET ADEJUMOBI</a></li>
+                    <li><a href="speaking.html" class="nav-link">SPEAKING</a></li>
+                    <li><a href="testimonials.html" class="nav-link">TESTIMONIALS</a></li>
+                    <li><a href="insights-and-publications.html" class="nav-link" aria-current="page">INSIGHTS AND PUBLICATIONS</a></li>
+                    <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="birthday-carousel" role="region" aria-label="Birthday greeting">
+            <div class="birthday-carousel-track" data-birthday-carousel-track aria-hidden="true">
+                <span class="birthday-carousel-message">HAPPY BIRTHDAY ADEJUMOBI</span>
+            </div>
+            <span class="visually-hidden">Happy birthday Adejumobi</span>
+        </div>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+            <span class="theme-option theme-option-light">Light</span>
+            <span class="theme-option theme-option-dark">Dark</span>
+        </button>
+
+        <main class="shell main-shell">
+            <div class="main-limit">
+                <section class="page-placeholder" aria-labelledby="page-heading">
+                    <p class="page-placeholder-eyebrow">EXPLORE</p>
+                    <h1 id="page-heading">Insights and Publications</h1>
+                </section>
+
+                <section class="insights-section" id="books" aria-labelledby="books-heading">
+                    <h2 id="books-heading">Books</h2>
+                    <div class="books-layout">
+                        <a class="book-card" href="https://selar.com/k285q4" target="_blank" rel="noopener noreferrer">
+                            <img src="img/this-love-thing.png" alt="This Love Thing">
+                            <span>This Love Thing</span>
+                        </a>
+                        <a class="book-card" href="https://selar.com/8ze027dm79" target="_blank" rel="noopener noreferrer">
+                            <img src="img/your-guide-to-writing-compelling-stories.png" alt="Your Guide to Writing Compelling Stories">
+                            <span>Your Guide to Writing Compelling Stories</span>
+                        </a>
+                        <a class="book-card" href="https://selar.com/t14z8x8461" target="_blank" rel="noopener noreferrer">
+                            <img src="https://files.selar.co/product-images/2026/products/adejumobi-agunloye1/after-secondary-school-wh-selar.com-6ac7d3be75861.png" alt="After Secondary School, What Next?" loading="lazy">
+                            <span>After Secondary School, What Next?</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="insights-section" id="articles" aria-labelledby="articles-heading">
+                    <h2 id="articles-heading">Articles</h2>
+                    <div id="articles-container" class="articles-grid" data-articles aria-live="polite" aria-busy="true">
+                        <p class="articles-message">Loading articles...</p>
+                    </div>
+                    <p class="articles-more">For more articles, visit <a href="https://adejumobiagunloye.substack.com/" target="_blank" rel="noopener noreferrer">Speaking of SDG4 on Substack</a>.</p>
+                </section>
+
+                <section class="insights-section" id="projects" aria-labelledby="projects-heading">
+                    <h2 id="projects-heading">Projects</h2>
+                    <ul class="projects-list">
+                        <li><a href="house-21.html"><h2>House 21</h2><span>Learn more</span></a></li>
+                        <li><a href="1132.html"><h2>1132</h2><span>Learn more</span></a></li>
+                        <li><a href="education-beyond-borders.html"><h2>Education Beyond Borders</h2><span>Learn more</span></a></li>
+                    </ul>
+                </section>
+
+                <section class="insights-section" id="videos" aria-labelledby="videos-heading">
+                    <h2 id="videos-heading">Videos</h2>
+                    <p class="page-placeholder-message">More information coming soon.</p>
+                </section>
+
+                <section class="insights-section" id="blog" aria-labelledby="blog-heading">
+                    <h2 id="blog-heading">Blog</h2>
+                    <div id="blog-container" class="articles-grid" data-medium-articles aria-live="polite" aria-busy="true">
+                        <p class="articles-message">Loading blog posts...</p>
+                    </div>
+                    <p class="articles-more">For more blog posts, visit <a href="https://medium.com/@adejumobiagunloye" target="_blank" rel="noopener noreferrer">Adejumobi on Medium</a>.</p>
+                </section>
+
+                <section class="insights-section" id="community" aria-labelledby="community-heading">
+                    <h2 id="community-heading">Community</h2>
+                    <p class="page-placeholder-message">More information coming soon.</p>
+                </section>
+            </div>
+        </main>
+
+        <canvas class="fireworks-canvas" data-fireworks-canvas aria-hidden="true"></canvas>
+        <p class="fireworks-status" data-fireworks-status aria-live="polite" hidden>Move your cursor or tap to launch fireworks</p>
+
+        <footer class="shell">
+            <div class="limit">
+                <p>ADEJUMOBI AGUNLOYE</p>
+                <p>&copy; 2026 ADEJUMOBI AGUNLOYE<br>All Rights Reserved</p>
+                <div class="social-media_links" id="links"></div>
+            </div>
+        </footer>
+    </body>
+</html>
