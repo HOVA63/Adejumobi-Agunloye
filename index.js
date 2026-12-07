@@ -259,6 +259,63 @@ async function loadMediumArticles() {
 }
 loadMediumArticles();
 
+async function loadYoutubeVideos() {
+    const container = document.querySelector("[data-youtube-videos]");
+    if (!container) return;
+
+    try {
+        const response = await fetch("/api/youtube-videos", { cache: "no-cache" });
+        if (!response.ok) throw new Error("The YouTube videos feed could not be loaded.");
+
+        const feed = await response.json();
+        if (feed.status !== "ok" || !Array.isArray(feed.items)) {
+            throw new Error("The YouTube videos feed returned an invalid response.");
+        }
+
+        const cards = feed.items.slice(0, 3).map(item => {
+            const videoId = String(item.id || "");
+            const title = String(item.title || "").trim();
+            if (!/^[\w-]{11}$/.test(videoId) || !title) return null;
+
+            const card = document.createElement("a");
+            card.className = "video-card";
+            card.href = `https://www.youtube.com/watch?v=${videoId}`;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+
+            const thumbnail = document.createElement("img");
+            thumbnail.className = "video-card-thumbnail";
+            thumbnail.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+            thumbnail.alt = "";
+            thumbnail.loading = "lazy";
+
+            const titleElement = document.createElement("span");
+            titleElement.textContent = title;
+            card.append(thumbnail, titleElement);
+            return card;
+        }).filter(Boolean);
+
+        container.setAttribute("aria-busy", "false");
+        if (!cards.length) {
+            const message = document.createElement("p");
+            message.className = "articles-message";
+            message.textContent = "No videos are available right now.";
+            container.replaceChildren(message);
+            return;
+        }
+
+        container.replaceChildren(...cards);
+    } catch (error) {
+        console.error("Unable to load YouTube videos.", error);
+        container.setAttribute("aria-busy", "false");
+        const message = document.createElement("p");
+        message.className = "articles-message";
+        message.textContent = "Unable to load videos right now. Visit the YouTube channel below.";
+        container.replaceChildren(message);
+    }
+}
+loadYoutubeVideos();
+
 async function loadSubstackArticles() {
     const container = document.querySelector("[data-articles]");
     if (!container) return;

@@ -605,6 +605,56 @@ html:not([data-birthday-active="true"]) .fireworks-status {
     margin: 0;
 }
 
+.videos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2.5rem 2rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.video-card {
+    display: flex;
+    width: min(100%, 21.5rem);
+    min-width: 0;
+    justify-self: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--text-color);
+    font-family: 'Barlow', sans-serif;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.video-card:hover {
+    color: var(--accent-color);
+}
+
+.video-card:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+.video-card-thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+    background: #171717;
+    object-fit: cover;
+}
+
+.video-card span {
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    .videos-grid {
+        grid-template-columns: minmax(0, 21.5rem);
+    }
+}
+
 .articles-message {
     grid-column: 1 / -1;
     margin: 0;
@@ -1336,9 +1386,51 @@ footer .limit {
     margin-bottom: 0;
 }
 
-.speaking-hero .home-hero-content h1 {
-    max-width: 17ch;
+.speaking-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(2rem, 5vw, 4rem) var(--home-page-gutter);
+    background: var(--hero-background);
+    box-shadow: 0 0 0 100vmax var(--hero-background);
+    color: var(--hero-text-color);
+    font-family: 'Barlow', sans-serif;
+    clip-path: inset(0 -100vmax);
+}
+
+.speaking-page > img {
+    display: block;
+    width: min(100%, 30rem);
+    height: auto;
+    max-height: 65svh;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.speaking-page-content {
+    width: min(100%, 56rem);
+    text-align: center;
+}
+
+.speaking-page-content h1 {
+    margin: 0 0 1.5rem;
+    font-family: 'Oswald', sans-serif;
     font-size: clamp(2.4rem, 4.4vw, 4.3rem);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.speaking-page-content p {
+    max-width: 46rem;
+    margin: 0 auto 1rem;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.65;
+}
+
+.speaking-page-content p:last-child {
+    margin-bottom: 0;
 }
 
 .speaking-testimonial {
@@ -1394,101 +1486,4 @@ footer .limit {
     .speaking-testimonial {
         padding: 1.25rem;
     }
-}
-
-.speaking-topics {
-    max-width: 62rem;
-    margin: 0 auto clamp(2rem, 5vw, 4rem);
-    padding: clamp(1.5rem, 4vw, 3rem);
-    text-align: center;
-}
-
-.speaking-topics > h2,
-.speaking-book h2 {
-    margin: 0 0 1.5rem;
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 500;
-    line-height: 1.1;
-}
-
-.speaking-topics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-}
-
-.speaking-topics > h2 {
-    grid-column: 1 / -1;
-    margin-bottom: 0.25rem;
-}
-
-.speaking-topic {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    min-height: 16rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border: 1px solid color-mix(in srgb, var(--text-color) 22%, transparent);
-    background: var(--header-background);
-    text-align: center;
-}
-
-.speaking-topic h3 {
-    max-width: 18ch;
-    margin: 0 0 1rem;
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-    font-weight: 500;
-    line-height: 1.15;
-    text-align: center;
-}
-
-.speaking-topic p,
-.speaking-book p {
-    max-width: 46rem;
-    margin: 0 0 0.8rem;
-    font-family: 'Barlow', sans-serif;
-    font-size: clamp(1rem, 1.3vw, 1.15rem);
-    line-height: 1.65;
-    text-align: center;
-}
-
-.speaking-topic p:last-child,
-.speaking-book p:last-child {
-    margin-bottom: 0;
-}
-
-.speaking-book {
-    width: 100%;
-    margin-left: 0;
-    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem);
-    background: var(--hero-background);
-    color: var(--hero-text-color);
-    text-align: center;
-}
-
-.speaking-book h2,
-.speaking-book p {
-    margin-inline: auto;
-}
-
-.speaking-book .home-hero-actions {
-    justify-content: center;
-}
-
-@media (max-width: 720px) {
-    .speaking-topics {
-        grid-template-columns: minmax(0, 1fr);
-        padding-inline: 1.25rem;
-    }
-
-    .speaking-topic {
-        min-height: 0;
-    }
-}
-
-.speaking-book h2 {
-    color: var(--hero-text-color);
 }
