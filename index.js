@@ -230,11 +230,8 @@ async function loadMediumArticles() {
             throw new Error("The Medium stories file has an invalid format.");
         }
 
-        const articleLimit = Number.parseInt(container.dataset.limit, 10);
-        const items = Number.isInteger(articleLimit) && articleLimit > 0
-            ? feed.items.slice(0, articleLimit)
-            : feed.items;
-        const cards = items.map(createArticleCard).filter(Boolean);
+        const articleLimit = Number.parseInt(container.dataset.limit, 10) || 3;
+        const cards = feed.items.map(createArticleCard).filter(Boolean).slice(0, articleLimit);
         container.setAttribute("aria-busy", "false");
         if (!cards.length) {
             container.innerHTML = '<p class="articles-message">No stories are available right now.</p>';
@@ -272,7 +269,8 @@ async function loadYoutubeVideos() {
             throw new Error("The YouTube videos feed returned an invalid response.");
         }
 
-        const cards = feed.items.slice(0, 3).map(item => {
+        const videoLimit = Number.parseInt(container.dataset.limit, 10) || 3;
+        const cards = feed.items.map(item => {
             const videoId = String(item.id || "");
             const title = String(item.title || "").trim();
             if (!/^[\w-]{11}$/.test(videoId) || !title) return null;
@@ -293,7 +291,7 @@ async function loadYoutubeVideos() {
             titleElement.textContent = title;
             card.append(thumbnail, titleElement);
             return card;
-        }).filter(Boolean);
+        }).filter(Boolean).slice(0, videoLimit);
 
         container.setAttribute("aria-busy", "false");
         if (!cards.length) {
@@ -390,11 +388,8 @@ async function loadSubstackArticles() {
             throw new Error("The article feed returned an invalid response.");
         }
 
-        const articleLimit = Number.parseInt(container.dataset.limit, 10);
-        const items = Number.isInteger(articleLimit) && articleLimit > 0
-            ? feed.items.slice(0, articleLimit)
-            : feed.items;
-        const cards = items.map(createArticleCard).filter(Boolean);
+        const articleLimit = Number.parseInt(container.dataset.limit, 10) || 3;
+        const cards = feed.items.map(createArticleCard).filter(Boolean).slice(0, articleLimit);
         container.setAttribute("aria-busy", "false");
         if (!cards.length) {
             container.innerHTML = '<p class="articles-message">No articles are available right now.</p>';

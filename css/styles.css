@@ -667,6 +667,10 @@ html:not([data-birthday-active="true"]) .fireworks-status {
     line-height: 1.55;
 }
 
+.insights-section > .articles-more {
+    margin-top: 1rem;
+}
+
 .articles-more a {
     color: var(--text-color);
     text-decoration: underline;

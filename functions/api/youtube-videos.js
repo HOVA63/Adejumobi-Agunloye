@@ -45,7 +45,7 @@ function readAlternateLink(entry) {
 }
 
 function parseFeed(xml) {
-    // The channel feed includes Shorts, which belong in the separate Shorts tab.
+    // Include Shorts so recent uploads can fill the three-video preview.
     return [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)]
         .map(([, entry]) => {
             const id = readTag(entry, "yt:videoId");
@@ -63,9 +63,9 @@ function parseFeed(xml) {
                 return null;
             }
 
-            return { id, title, isShort: videoUrl.pathname.startsWith("/shorts/") };
+            return { id, title };
         })
-        .filter(video => video && !video.isShort)
+        .filter(Boolean)
         .slice(0, 3)
         .map(({ id, title }) => ({ id, title }));
 }
